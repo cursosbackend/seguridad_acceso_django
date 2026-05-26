@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Panel de Administración{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Panel de Administración</h2>
+    <div style="background:#d4edda;color:#155724;padding:1rem;border-radius:4px;margin:1rem 0;">
+        Acceso concedido. Tienes el permiso <strong>can_publish_article</strong>.
+    </div>
+    <p>Esta vista está protegida con <code>LoginRequiredMixin</code> + <code>PermissionRequiredMixin</code>.</p>
+    <p>Solo los usuarios con el permiso <code>core.can_publish_article</code> pueden ver este contenido.</p>
+    <a href="{% url 'core:dashboard' %}" class="btn btn-secondary" style="margin-top:1rem;">Volver al Dashboard</a>
+</div>
+{% endblock %}

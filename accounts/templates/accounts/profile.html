@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Mi Perfil{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Mi Perfil</h2>
+
+    <table style="width:100%;border-collapse:collapse;margin-top:1rem;">
+        <tr>
+            <td style="padding:0.5rem;font-weight:600;border-bottom:1px solid #eee;">Usuario</td>
+            <td style="padding:0.5rem;border-bottom:1px solid #eee;">{{ user.username }}</td>
+        </tr>
+        <tr>
+            <td style="padding:0.5rem;font-weight:600;border-bottom:1px solid #eee;">Email</td>
+            <td style="padding:0.5rem;border-bottom:1px solid #eee;">{{ user.email }}</td>
+        </tr>
+        <tr>
+            <td style="padding:0.5rem;font-weight:600;border-bottom:1px solid #eee;">Último acceso</td>
+            <td style="padding:0.5rem;border-bottom:1px solid #eee;">{{ user.last_login }}</td>
+        </tr>
+        <tr>
+            <td style="padding:0.5rem;font-weight:600;border-bottom:1px solid #eee;">Fecha de registro</td>
+            <td style="padding:0.5rem;border-bottom:1px solid #eee;">{{ user.date_joined }}</td>
+        </tr>
+        <tr>
+            <td style="padding:0.5rem;font-weight:600;border-bottom:1px solid #eee;">Staff</td>
+            <td style="padding:0.5rem;border-bottom:1px solid #eee;">{{ user.is_staff }}</td>
+        </tr>
+        <tr>
+            <td style="padding:0.5rem;font-weight:600;border-bottom:1px solid #eee;">Superusuario</td>
+            <td style="padding:0.5rem;border-bottom:1px solid #eee;">{{ user.is_superuser }}</td>
+        </tr>
+    </table>
+
+    <h3 style="margin-top:2rem;">Grupos</h3>
+    {% if groups %}
+        {% for group in groups %}
+            <span class="badge badge-info">{{ group.name }}</span>
+        {% endfor %}
+    {% else %}
+        <p>No perteneces a ningún grupo.</p>
+    {% endif %}
+
+    <h3 style="margin-top:2rem;">Permisos</h3>
+    {% if permissions %}
+        <ul style="margin-top:0.5rem;">
+            {% for perm in permissions %}
+                <li>{{ perm }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No tienes permisos asignados.</p>
+    {% endif %}
+</div>
+{% endblock %}

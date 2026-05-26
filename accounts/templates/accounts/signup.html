@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Registro de Usuario{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:450px;margin:2rem auto;">
+    <h2 style="margin-bottom:1.5rem;">Crear Cuenta</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                    <span class="helptext">{{ field.help_text }}</span>
+                {% endif %}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:1rem;">Crear Cuenta</button>
+    </form>
+
+    <p style="margin-top:1rem;text-align:center;">
+        ¿Ya tienes cuenta? <a href="{% url 'accounts:login' %}">Inicia sesión</a>
+    </p>
+</div>
+{% endblock %}

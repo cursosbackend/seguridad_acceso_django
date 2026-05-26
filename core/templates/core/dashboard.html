@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Dashboard Principal</h2>
+    <p style="margin:1rem 0;">Bienvenido <strong>{{ user.username }}</strong>. Esta vista está protegida con <code>LoginRequiredMixin</code>.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-top:2rem;">
+        <div style="background:#f8f9fa;padding:1.5rem;border-radius:8px;text-align:center;">
+            <h3>Panel de Editores</h3>
+            <p style="margin:0.5rem 0;font-size:0.9rem;color:#666;">Requiere permiso: <code>can_edit_article</code></p>
+            <a href="{% url 'core:editor_dashboard' %}" class="btn btn-primary">Acceder</a>
+        </div>
+        <div style="background:#f8f9fa;padding:1.5rem;border-radius:8px;text-align:center;">
+            <h3>Panel de Administración</h3>
+            <p style="margin:0.5rem 0;font-size:0.9rem;color:#666;">Requiere permiso: <code>can_publish_article</code></p>
+            <a href="{% url 'core:admin_dashboard' %}" class="btn btn-primary">Acceder</a>
+        </div>
+        <div style="background:#f8f9fa;padding:1.5rem;border-radius:8px;text-align:center;">
+            <h3>Mi Perfil</h3>
+            <p style="margin:0.5rem 0;font-size:0.9rem;color:#666;">Ver grupos y permisos asignados</p>
+            <a href="{% url 'accounts:profile' %}" class="btn btn-secondary">Ir al Perfil</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

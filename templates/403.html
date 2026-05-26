@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Acceso Denegado{% endblock %}
+
+{% block content %}
+<div class="card" style="text-align:center;">
+    <h1 style="font-size:5rem;color:#e74c3c;">403</h1>
+    <h2>Acceso Denegado</h2>
+    <p style="margin:1rem 0;">{{ exception|default:"No tienes permisos para acceder a esta página." }}</p>
+    <a href="{% url 'core:dashboard' %}" class="btn btn-primary">Volver al Dashboard</a>
+</div>
+{% endblock %}
